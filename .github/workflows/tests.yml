@@ -71,7 +71,7 @@ jobs:
 
       - name: Install FCM
         run: |
-          # install FCM deps
+          sudo apt-get update
           sudo apt-get install -y \
             subversion \
             build-essential \
