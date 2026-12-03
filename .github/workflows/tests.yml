@@ -6,7 +6,7 @@ on:
     inputs:
       cylc_rose_ref:
         description: The cylc-rose branch to test against
-        required: true
+        required: false
   push:
     branches: [master]
   schedule:
