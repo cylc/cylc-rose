@@ -6,7 +6,7 @@ on:
     inputs:
       cylc_rose_ref:
         description: The cylc-rose branch to test against
-        required: true
+        required: false
   push:
     branches: [master]
   schedule:
@@ -71,7 +71,7 @@ jobs:
 
       - name: Install FCM
         run: |
-          # install FCM deps
+          sudo apt-get update
           sudo apt-get install -y \
             subversion \
             build-essential \
