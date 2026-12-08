@@ -26,7 +26,6 @@ from shlex import split
 import shutil
 import subprocess
 from uuid import uuid4
-from typing import Dict
 
 import pytest
 
@@ -111,7 +110,7 @@ def rose_stem_project(tmp_path_factory, monkeymodule, request):
 
 
 def check_template_variables(
-    expected: Dict[str, str], got: Dict[str, str]
+    expected: dict[str, str], got: dict[str, str]
 ) -> None:
     """Check template variable dictionaries.
 
