@@ -50,7 +50,7 @@ jobs:
             python=${{ matrix.python-version }}
 
       - name: Install
-        uses: cylc/release-actions/install-cylc-components@v1
+        uses: cylc/release-actions/install-cylc-components@v2
         with:
           branch: ${{ inputs.cylc_rose_ref || '' }}
           cylc_flow: true
@@ -128,7 +128,7 @@ jobs:
             python=${{ matrix.python-version }}
 
       - name: install libs
-        uses: cylc/release-actions/install-cylc-components@v1
+        uses: cylc/release-actions/install-cylc-components@v2
         with:
           cylc_flow: true
           cylc_flow_opts: ''
@@ -147,7 +147,7 @@ jobs:
             run: mypy
 
           - name: Towncrier - draft changelog
-            uses: cylc/release-actions/towncrier-draft@v1
+            uses: cylc/release-actions/towncrier-draft@v2
 
           - name: Check spelling
             uses: codespell-project/actions-codespell@v2
