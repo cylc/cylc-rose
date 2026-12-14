@@ -25,8 +25,6 @@ import sys
 from time import sleep
 from typing import (
     Any,
-    Dict,
-    Tuple,
 )
 
 from cylc.flow.config import WorkflowConfig
@@ -45,7 +43,7 @@ from cylc.flow.rundb import CylcWorkflowDAO
 from cylc.flow.workflow_files import WorkflowFiles
 
 
-def get_platform_from_task_def(flow: str, task: str) -> Dict[str, Any]:
+def get_platform_from_task_def(flow: str, task: str) -> dict[str, Any]:
     """Return the platform dictionary for a particular task.
 
     Uses the flow definition - designed to be used with tasks
@@ -94,7 +92,7 @@ def eval_subshell(platform):
 
 def get_platforms_from_task_jobs(
     workflow: str, cyclepoint: str
-) -> Dict[str, dict]:
+) -> dict[str, dict]:
     """Get a mapping of task name to platform dict for tasks at the given
     cycle point.
 
@@ -115,7 +113,7 @@ def get_platforms_from_task_jobs(
         get_workflow_run_pub_db_path(workflow),
         is_public=True,
     )
-    task_platform_map: Dict[str, Tuple[int, dict]] = {}
+    task_platform_map: dict[str, tuple[int, dict]] = {}
     stmt = '''
         SELECT
             name, platform_name, submit_num
