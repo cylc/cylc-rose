@@ -18,7 +18,7 @@
 """Unit tests for Rose Stem."""
 
 from types import SimpleNamespace
-from typing import Any, Tuple
+from typing import Any
 
 from metomi.rose.config_tree import ConfigTree
 from metomi.rose.fs_util import FileSystemUtil
@@ -394,7 +394,7 @@ def test_ascertain_project_if_name_supplied(
     get_StemRunner: Fixture,
     capsys: pytest.CaptureFixture,
     item: str,
-    expect: Tuple[str],
+    expect: tuple[str],
     stdout: str,
 ) -> None:
     """Method gives sensible results for different CLI input.

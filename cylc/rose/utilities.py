@@ -29,12 +29,7 @@ import sys
 from typing import (
     TYPE_CHECKING,
     Any,
-    Dict,
-    List,
     Literal,
-    Optional,
-    Tuple,
-    Union,
 )
 
 from cylc.flow import LOG
@@ -111,7 +106,7 @@ class SubshellError(CylcError):
 def process_config(
     config_tree: 'ConfigTree',
     environ=os.environ,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Process template and environment variables.
 
     Note:
@@ -125,7 +120,7 @@ def process_config(
             Dictionary of environment variables (for testing).
 
     """
-    plugin_result: Dict[str, Any] = {
+    plugin_result: dict[str, Any] = {
         # default return value
         'env': {},
         'template_variables': {},
@@ -246,7 +241,7 @@ def identify_templating_section(config_node):
 
 
 def id_templating_section(
-    section: Optional[str] = None, with_brackets: bool = False
+    section: str | None = None, with_brackets: bool = False
 ) -> str:
     """Return a full template section string."""
     templating = None
@@ -275,7 +270,7 @@ def rose_config_exists(dir_: Path) -> bool:
 
 def rose_config_tree_loader(
     srcdir: Path,
-    opts: 'Optional[Values]',
+    opts: 'Values | None',
 ) -> ConfigTree:
     """Get a rose config tree from srcdir.
 
@@ -381,7 +376,7 @@ def merge_rose_cylc_suite_install_conf(old, new):
     return old
 
 
-def invalid_defines_check(defines: List) -> None:
+def invalid_defines_check(defines: list) -> None:
     """Check for defines which do not contain an = and therefore cannot be
     valid
 
@@ -414,14 +409,7 @@ def invalid_defines_check(defines: List) -> None:
 
 def parse_cli_defines(
     define: str,
-) -> Union[
-    Literal[False],
-    Tuple[
-        List[Union[str, Any]],
-        Union[str, Any],
-        Union[str, Any],
-    ],
-]:
+) -> Literal[False] | tuple[list[str | Any], str | Any, str | Any]:
     """Parse a define string.
 
     Args:
@@ -813,7 +801,7 @@ def deprecation_warnings(config_tree):
 
 def load_rose_config(
     srcdir: Path,
-    opts: 'Optional[Values]' = None,
+    opts: 'Values | None' = None,
 ) -> 'ConfigTree':
     """Load rose configuration from srcdir.
 
@@ -857,7 +845,7 @@ def load_rose_config(
     return config_tree
 
 
-def export_environment(environment: Dict[str, str]) -> None:
+def export_environment(environment: dict[str, str]) -> None:
     # Export environment vars
     for key, val in environment.items():
         os.environ[key] = val
@@ -875,7 +863,7 @@ def record_cylc_install_options(
     rundir: Path,
     opts: 'Values',
     modify: bool = True,
-) -> Tuple[ConfigNode, ConfigNode]:
+) -> tuple[ConfigNode, ConfigNode]:
     """Create/modify files recording Cylc install config options.
 
     Creates a new config based on CLI options and writes it to the workflow
